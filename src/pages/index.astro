@@ -1,15 +1,18 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import AudienceCards from '../components/AudienceCards.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import TrustBar from '../components/TrustBar.astro';
+import CTASection from '../components/CTASection.astro';
 ---
-
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Sattler Elektrotechnik</title>
-  </head>
-  <body>
-    <h1>Sattler Elektrotechnik</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Sattler Elektrotechnik — Elektriker Rodgau & Rhein-Main"
+  description="Ihr Elektrofachbetrieb im Rhein-Main-Gebiet. KNX Smart Home, Wallbox, Elektroinstallation, 24h Notdienst. Meisterbetrieb seit 2003 in Rodgau."
+>
+  <Hero />
+  <AudienceCards />
+  <ServiceGrid />
+  <TrustBar />
+  <CTASection />
+</BaseLayout>
