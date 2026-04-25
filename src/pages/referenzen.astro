@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const projekte = [
+  { titel: 'Sportzentrum Rodgau', typ: 'Gewerbe', ort: 'Rodgau', beschreibung: 'Komplette Elektroinstallation inkl. Beleuchtungsanlage und Sicherheitstechnik.' },
+  { titel: 'KNX Smart Home', typ: 'Smart Home', ort: 'Offenbach', beschreibung: 'Vollvernetztes Einfamilienhaus mit KNX: Licht, Heizung, Rollläden und Sicherheit.' },
+  { titel: 'Wohnanlage Sanierung', typ: 'Wohnbau', ort: 'Rodgau', beschreibung: 'Elektrosanierung einer 12-Einheiten-Anlage für eine Hausverwaltung.' },
+  { titel: 'Wallbox-Flotte', typ: 'E-Mobilität', ort: 'Dreieich', beschreibung: 'Installation von 8 Wallboxen auf einem Firmenparkplatz — inkl. Lastmanagement.' },
+  { titel: 'Stadtfest Stromversorgung', typ: 'Baustrom', ort: 'Rodgau', beschreibung: 'Stromversorgung und Absicherung für ein zweitägiges Stadtfest mit 5.000 Besuchern.' },
+  { titel: 'Neubau EFH', typ: 'Elektroinstallation', ort: 'Obertshausen', beschreibung: 'Komplette Elektroinstallation Neubau inkl. KNX-Vorbereitung und E-Check-Abnahme.' },
+];
+---
+<BaseLayout
+  title="Referenzen — Sattler Elektrotechnik"
+  description="Referenzprojekte von Sattler Elektrotechnik: Großobjekte, Smart Home, Wallbox-Installationen und mehr im Rhein-Main-Gebiet."
+>
+  <section style="background:var(--color-primary);padding:3rem 0;">
+    <div class="container">
+      <span class="label" style="color:var(--color-accent-light);">REFERENZEN</span>
+      <h1 style="color:#fff;font-size:2rem;margin-top:0.5rem;">Ausgewählte Projekte</h1>
+      <p style="color:rgba(255,255,255,0.75);margin-top:0.5rem;">Einblicke in unsere Arbeit — von Smart Home bis Großobjekt.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="ref-grid">
+        {projekte.map(p => (
+          <div class="ref-card">
+            <div class="ref-card__img" aria-hidden="true"></div>
+            <div class="ref-card__body">
+              <span class="ref-card__type">{p.typ}</span>
+              <h3>{p.titel}</h3>
+              <p class="ref-card__ort">{p.ort}</p>
+              <p>{p.beschreibung}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTASection />
+</BaseLayout>
+
+<style>
+.ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.ref-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.ref-card__img { background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); height: 140px; }
+.ref-card__body { padding: 1.25rem; }
+.ref-card__type { font-size: 0.75rem; font-weight: var(--font-weight-semibold); color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.ref-card h3 { font-size: 1rem; margin: 0.375rem 0 0.25rem; }
+.ref-card__ort { font-size: 0.813rem; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+.ref-card p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.5; }
+@media (max-width: 768px) { .ref-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .ref-grid { grid-template-columns: 1fr; } }
+</style>

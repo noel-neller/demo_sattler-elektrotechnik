@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBar from '../components/TrustBar.astro';
+import CTASection from '../components/CTASection.astro';
+
+const timeline = [
+  { jahr: '2003', text: 'Gründung von Sattler Elektrotechnik durch Stephan Sattler in Rodgau.' },
+  { jahr: '2008', text: 'Meisterprüfung im Elektrotechnikhandwerk. Aufnahme als Innungsfachbetrieb. Beginn der Ausbildungstätigkeit.' },
+  { jahr: '2010+', text: 'Zertifizierungen: KNX-Partner, Gira Aktiv Partner, e-Markenbetrieb, E-Check-Fachbetrieb.' },
+  { jahr: '2016', text: 'Umzug in größere Räumlichkeiten in der Justus-von-Liebig-Straße 9 aufgrund steigender Mitarbeiterzahlen.' },
+  { jahr: 'Heute', text: 'Über 20 Jahre Erfahrung, wachsendes Team, Spezialist für Elektrotechnik und KNX Smart Home im Rhein-Main-Gebiet.' },
+];
+
+const zertifikate = [
+  'KNX-Partner (zertifiziert)',
+  'Gira Aktiv Partner',
+  'e-Markenbetrieb',
+  'E-Check-Fachbetrieb',
+  'Innungsfachbetrieb der Elektroinnung',
+  'e-masters Mitglied',
+  'Hager SystemProfi-Betrieb',
+  'Partner der Feuerwehr',
+  'Ausbildungsbetrieb seit 2008',
+];
+---
+<BaseLayout
+  title="Über uns — Sattler Elektrotechnik Rodgau"
+  description="Sattler Elektrotechnik GmbH & Co. KG — Ihr Elektrofachbetrieb seit 2003. KNX-Partner, Gira Aktiv Partner, Innungsfachbetrieb in Rodgau."
+>
+  <section style="background:var(--color-primary);padding:3rem 0;">
+    <div class="container">
+      <span class="label" style="color:var(--color-accent-light);">ÜBER UNS</span>
+      <h1 style="color:#fff;font-size:2rem;margin-top:0.5rem;">Sattler Elektrotechnik</h1>
+      <p style="color:rgba(255,255,255,0.75);margin-top:0.5rem;max-width:540px;">Als Fachbetrieb der Elektroinnung bieten wir Ihnen schnelle, durchdachte Lösungen und innovative Produkte — seit 2003.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <span class="label">UNSERE GESCHICHTE</span>
+        <h2>Über 20 Jahre Elektrotechnik</h2>
+        <p>Die Sattler Elektrotechnik GmbH & Co. KG wurde 2003 von Stephan Sattler gegründet. Nach der Meisterprüfung im Elektrotechnikhandwerk 2008 wurde das Unternehmen zum Innungsfachbetrieb — und bildet seither Elektroniker für Energie- und Gebäudetechnik aus.</p>
+        <p style="margin-top:1rem;">Aufgrund steigender Mitarbeiterzahlen und weiterer Expansion bezogen wir im November 2016 unseren neuen Standort in der Justus-von-Liebig-Straße 9 in Rodgau-Jügesheim.</p>
+
+        <h2 style="margin-top:2rem;">Unsere Entwicklung</h2>
+        <div class="timeline">
+          {timeline.map(t => (
+            <div class="timeline__item">
+              <span class="timeline__jahr">{t.jahr}</span>
+              <p>{t.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside>
+        <div class="about-box">
+          <span class="label">ZERTIFIKATE & PARTNER</span>
+          <ul class="zertifikate">
+            {zertifikate.map(z => (
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                {z}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="about-box" style="margin-top:1.5rem;">
+          <span class="label">KONTAKT</span>
+          <address style="font-style:normal;font-size:0.875rem;line-height:2;">
+            Justus-von-Liebig-Straße 9<br />
+            63110 Rodgau-Jügesheim<br />
+            <a href="tel:+496106644642">06106 644642</a><br />
+            <a href="mailto:info@sattler-elektrotechnik.de">info@sattler-elektrotechnik.de</a>
+          </address>
+          <a href="/kontakt" class="btn-primary" style="margin-top:1rem;display:inline-block;">Jetzt Kontakt aufnehmen</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <TrustBar />
+  <CTASection />
+</BaseLayout>
+
+<style>
+.about-grid { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; align-items: start; }
+.about-grid h2 { font-size: 1.375rem; margin-bottom: 0.75rem; }
+.about-grid p { color: var(--color-text-muted); line-height: 1.7; }
+.timeline { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem; }
+.timeline__item { display: grid; grid-template-columns: 60px 1fr; gap: 1rem; align-items: baseline; }
+.timeline__jahr { font-weight: var(--font-weight-bold); color: var(--color-accent); font-size: 0.875rem; }
+.timeline__item p { color: var(--color-text-muted); font-size: 0.938rem; line-height: 1.6; }
+.about-box { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; }
+.zertifikate { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+.zertifikate li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,1 +1,161 @@
-<!-- chat widget placeholder -->
+---
+import { chatTree } from '../data/chat';
+---
+<div id="chat-widget" class="chat">
+  <button id="chat-bubble" class="chat__bubble" aria-label="Chat öffnen" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span class="chat__badge">?</span>
+  </button>
+
+  <div id="chat-panel" class="chat__panel" hidden>
+    <div class="chat__header">
+      <span class="chat__logo"></span>
+      <span>Sattler Elektrotechnik</span>
+      <button id="chat-close" class="chat__close" aria-label="Chat schließen">&#x2715;</button>
+    </div>
+    <div id="chat-messages" class="chat__messages"></div>
+    <div id="chat-options" class="chat__options"></div>
+  </div>
+</div>
+
+<script define:vars={{ chatTree }}>
+const tree = Object.fromEntries(chatTree.map(n => [n.id, n]));
+
+function render(nodeId) {
+  const node = tree[nodeId];
+  if (!node) return;
+
+  const messages = document.getElementById('chat-messages');
+  const options = document.getElementById('chat-options');
+
+  const msg = document.createElement('div');
+  msg.className = 'chat__msg chat__msg--bot';
+  msg.textContent = node.message;
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+
+  options.innerHTML = '';
+
+  if (node.action === 'phone') {
+    const btn = document.createElement('a');
+    btn.href = `tel:${node.actionData}`;
+    btn.className = 'chat__opt chat__opt--primary';
+    const num = (node.actionData || '').replace('+49177', '0177 ').replace('+496106', '06106 ');
+    btn.textContent = num;
+    options.appendChild(btn);
+  } else if (node.action === 'contact') {
+    const btn = document.createElement('a');
+    btn.href = node.actionData ?? '/kontakt';
+    btn.className = 'chat__opt chat__opt--primary';
+    btn.textContent = 'Zum Kontaktformular';
+    options.appendChild(btn);
+  } else if (node.options) {
+    node.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'chat__opt';
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        const userMsg = document.createElement('div');
+        userMsg.className = 'chat__msg chat__msg--user';
+        userMsg.textContent = opt.label;
+        messages.appendChild(userMsg);
+        messages.scrollTop = messages.scrollHeight;
+        render(opt.next);
+      });
+      options.appendChild(btn);
+    });
+  }
+}
+
+document.getElementById('chat-bubble')?.addEventListener('click', () => {
+  const panel = document.getElementById('chat-panel');
+  const bubble = document.getElementById('chat-bubble');
+  const wasHidden = panel?.hidden;
+  if (panel) panel.hidden = !wasHidden;
+  bubble?.setAttribute('aria-expanded', String(wasHidden));
+  if (wasHidden && document.getElementById('chat-messages')?.children.length === 0) {
+    render('start');
+  }
+});
+
+document.getElementById('chat-close')?.addEventListener('click', () => {
+  const panel = document.getElementById('chat-panel');
+  const bubble = document.getElementById('chat-bubble');
+  if (panel) panel.hidden = true;
+  bubble?.setAttribute('aria-expanded', 'false');
+});
+</script>
+
+<style>
+.chat { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; }
+.chat__bubble {
+  width: 56px; height: 56px;
+  background: var(--color-primary);
+  border: none; border-radius: 50%;
+  color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(30,58,95,0.4);
+  position: relative;
+  transition: transform 0.2s;
+}
+.chat__bubble:hover { transform: scale(1.05); }
+.chat__panel {
+  position: absolute; bottom: 70px; right: 0;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.chat__panel[hidden] { display: none; }
+.chat__header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.875rem 1rem;
+  display: flex; align-items: center; gap: 0.625rem;
+  font-size: 0.875rem; font-weight: 600;
+}
+.chat__logo { width: 20px; height: 20px; background: var(--color-accent); border-radius: 3px; flex-shrink: 0; }
+.chat__close { margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 1rem; line-height: 1; }
+.chat__messages {
+  padding: 1rem;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.625rem;
+}
+.chat__msg {
+  max-width: 85%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.chat__msg--bot { background: var(--color-bg-card); align-self: flex-start; border-bottom-left-radius: 3px; }
+.chat__msg--user { background: var(--color-accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.chat__options {
+  padding: 0.75rem 1rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  background: #fafafa;
+}
+.chat__opt {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.875rem;
+  font-size: 0.813rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-primary);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.15s;
+  display: block;
+}
+.chat__opt:hover { background: var(--color-bg-card); text-decoration: none; }
+.chat__opt--primary { background: var(--color-accent); color: #fff; border-color: var(--color-accent); text-align: center; }
+.chat__opt--primary:hover { background: #1d4ed8; }
+@media (max-width: 400px) { .chat__panel { width: 290px; } }
+</style>

@@ -31,7 +31,10 @@ const leistungen = [
       <li><a href="/kontakt">Kontakt</a></li>
     </ul>
 
-    <a href="tel:+496106644642" class="nav__cta btn-primary">☎ 06106 644642</a>
+    <a href="tel:+496106644642" class="nav__cta btn-primary">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      06106 644642
+    </a>
 
     <button class="nav__burger" id="nav-burger" aria-label="Menü öffnen">
       <span></span><span></span><span></span>
@@ -106,14 +109,22 @@ const leistungen = [
 .nav__dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 0.75rem);
+  top: 100%;
   left: 0;
   background: var(--color-white);
   border-radius: var(--radius-md);
   box-shadow: 0 8px 24px rgba(0,0,0,0.12);
   list-style: none;
   min-width: 220px;
-  padding: 0.5rem 0;
+  padding: 0.75rem 0 0.5rem;
+}
+.nav__dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -0.75rem;
+  left: 0;
+  right: 0;
+  height: 0.75rem;
 }
 .nav__dropdown:hover .nav__dropdown-menu,
 .nav__dropdown-btn[aria-expanded="true"] + .nav__dropdown-menu {
@@ -126,7 +137,7 @@ const leistungen = [
   font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
 }
-.nav__dropdown-menu a:hover { background: var(--color-bg-card); text-decoration: none; }
+.nav__dropdown-menu a:hover { background: var(--color-bg-card); color: var(--color-primary); text-decoration: none; }
 .nav__cta { margin-left: auto; flex-shrink: 0; font-size: 0.813rem; }
 .nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
 .nav__burger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }

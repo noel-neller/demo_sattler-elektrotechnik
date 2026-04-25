@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Kontakt — Sattler Elektrotechnik Rodgau"
+  description="Kontakt zu Sattler Elektrotechnik: Telefon 06106 644642, Kontaktformular, 24h Notdienst 0177 2493864. Besuchen Sie uns in Rodgau."
+>
+  <section style="background:var(--color-primary);padding:3rem 0;">
+    <div class="container">
+      <span class="label" style="color:var(--color-accent-light);">KONTAKT</span>
+      <h1 style="color:#fff;font-size:2rem;margin-top:0.5rem;">Sprechen Sie uns an</h1>
+      <p style="color:rgba(255,255,255,0.75);margin-top:0.5rem;">Wir melden uns innerhalb von 24 Stunden — kostenlos und unverbindlich.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container kontakt-grid">
+      <div>
+        <h2>Anfrage stellen</h2>
+        <form class="kontakt-form" name="kontakt" method="POST" data-netlify="true" action="/kontakt?success=true">
+          <input type="hidden" name="form-name" value="kontakt" />
+          <div class="form-row">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Max Mustermann" />
+          </div>
+          <div class="form-row">
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" required placeholder="max@beispiel.de" />
+          </div>
+          <div class="form-row">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="06106 123456" />
+          </div>
+          <div class="form-row">
+            <label for="betreff">Betreff *</label>
+            <select id="betreff" name="betreff" required>
+              <option value="">Bitte wählen...</option>
+              <option>Elektroinstallation</option>
+              <option>Smart Home / KNX</option>
+              <option>E-Mobilität / Wallbox</option>
+              <option>Service & Wartung</option>
+              <option>Gewerbe & Industrie</option>
+              <option>Baustrom</option>
+              <option>Beratung</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="nachricht">Nachricht *</label>
+            <textarea id="nachricht" name="nachricht" rows="5" required placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Anfrage absenden</button>
+          <p class="form-hinweis">* Pflichtfelder. Ihre Daten werden nur zur Bearbeitung Ihrer Anfrage verwendet.</p>
+        </form>
+      </div>
+
+      <aside class="kontakt-info">
+        <div class="kontakt-box">
+          <h3>Direktkontakt</h3>
+          <div class="kontakt-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            <div>
+              <strong>Telefon</strong>
+              <a href="tel:+496106644642">06106 644642</a>
+            </div>
+          </div>
+          <div class="kontakt-item kontakt-item--notdienst">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <strong>24h Notdienst</strong>
+              <a href="tel:+491772493864">0177 2493864</a>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <strong>E-Mail</strong>
+              <a href="mailto:info@sattler-elektrotechnik.de">info@sattler-elektrotechnik.de</a>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong>Adresse</strong>
+              <span>Justus-von-Liebig-Straße 9<br />63110 Rodgau-Jügesheim</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.kontakt-grid { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start; }
+.kontakt-grid h2 { font-size: 1.375rem; margin-bottom: 1.5rem; }
+.kontakt-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: flex; flex-direction: column; gap: 0.375rem; }
+.form-row label { font-size: 0.875rem; font-weight: var(--font-weight-semibold); color: var(--color-primary); }
+.form-row input, .form-row select, .form-row textarea {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.938rem;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.form-hinweis { font-size: 0.75rem; color: var(--color-text-muted); }
+.kontakt-box { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; }
+.kontakt-box h3 { margin-bottom: 1.25rem; }
+.kontakt-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); }
+.kontakt-item:last-child { border-bottom: none; }
+.kontakt-item--notdienst { background: rgba(37,99,235,0.05); margin: 0 -1.5rem; padding: 0.75rem 1.5rem; }
+.kontakt-item div { display: flex; flex-direction: column; gap: 0.125rem; }
+.kontakt-item strong { font-size: 0.813rem; color: var(--color-text-muted); }
+.kontakt-item a, .kontakt-item span { font-size: 0.938rem; color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+@media (max-width: 900px) { .kontakt-grid { grid-template-columns: 1fr; } }
+</style>
