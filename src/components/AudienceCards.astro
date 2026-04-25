@@ -1,0 +1,56 @@
+---
+---
+<section class="audience">
+  <div class="audience__grid">
+    <a href="/leistungen/elektroinstallation" class="audience__card audience__card--privat">
+      <div class="audience__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <h2>Privatkunden</h2>
+      <p>Installation, Smart Home, Wallbox, E-Check — alles aus einer Hand für Ihr Zuhause.</p>
+      <span class="audience__link">Mehr erfahren →</span>
+    </a>
+    <a href="/leistungen/gewerbe-industrie" class="audience__card audience__card--gewerbe">
+      <div class="audience__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="21" x2="21" y2="21"/>
+          <path d="M3 10l6-6v6"/>
+          <path d="M9 4v6l6-6v17"/>
+          <path d="M15 4v17"/>
+          <path d="M15 10h6v11"/>
+        </svg>
+      </div>
+      <h2>Gewerbe & Industrie</h2>
+      <p>Großobjekte, Sportzentren, Hausverwaltungen — mit Planung, Bauleitung und 24h-Service.</p>
+      <span class="audience__link">Mehr erfahren →</span>
+    </a>
+  </div>
+</section>
+
+<style>
+.audience__grid { display: grid; grid-template-columns: 1fr 1fr; }
+.audience__card {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-decoration: none;
+  border-bottom: 3px solid var(--color-border);
+  transition: background 0.2s;
+}
+.audience__card--privat { background: var(--color-bg-card); border-right: 1px solid var(--color-border); }
+.audience__card--gewerbe { background: #f8faff; }
+.audience__card:hover { background: #e8effe; text-decoration: none; }
+.audience__icon { width: 40px; height: 40px; color: var(--color-accent); }
+.audience__icon svg { width: 100%; height: 100%; }
+.audience__card h2 { font-size: 1.063rem; font-weight: var(--font-weight-bold); color: var(--color-primary); }
+.audience__card p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6; }
+.audience__link { font-size: 0.813rem; font-weight: var(--font-weight-semibold); color: var(--color-accent); margin-top: auto; }
+@media (max-width: 600px) {
+  .audience__grid { grid-template-columns: 1fr; }
+  .audience__card--privat { border-right: none; border-bottom: 1px solid var(--color-border); }
+}
+</style>

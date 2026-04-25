@@ -1,0 +1,32 @@
+---
+const stats = [
+  { value: '20+', label: 'Jahre Erfahrung' },
+  { value: '24h', label: 'Notdienst' },
+  { value: 'KNX Partner', label: 'Zertifiziert' },
+  { value: 'Gira Aktiv Partner', label: 'Ausgezeichnet' },
+  { value: 'Innungsfachbetrieb', label: 'seit 2008' },
+];
+---
+<div class="trust">
+  <div class="trust__inner container">
+    {stats.map((s, i) => (
+      <>
+        <div class="trust__item">
+          <span class="trust__value">{s.value}</span>
+          <span class="trust__label">{s.label}</span>
+        </div>
+        {i < stats.length - 1 && <div class="trust__divider" aria-hidden="true" />}
+      </>
+    ))}
+  </div>
+</div>
+
+<style>
+.trust { background: var(--color-primary); padding: 1.5rem 0; }
+.trust__inner { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.trust__item { text-align: center; }
+.trust__value { display: block; color: var(--color-accent-light); font-size: 1.25rem; font-weight: var(--font-weight-extrabold); }
+.trust__label { display: block; color: rgba(255,255,255,0.7); font-size: 0.75rem; margin-top: 2px; }
+.trust__divider { width: 1px; height: 36px; background: rgba(255,255,255,0.2); }
+@media (max-width: 600px) { .trust__divider { display: none; } }
+</style>

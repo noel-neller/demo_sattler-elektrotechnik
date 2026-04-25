@@ -1,0 +1,46 @@
+---
+---
+<section class="hero">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <span class="label">ELEKTROTECHNIK · RODGAU · RHEIN-MAIN</span>
+      <h1>Elektrotechnik mit<br />Meisterqualität.<br /><span class="hero__accent">Für Privat & Gewerbe.</span></h1>
+      <p>Von der einfachen Steckdose bis zur vollautomatisierten Gewerbeanlage — zuverlässig, termintreu, seit 2003 im Rhein-Main-Gebiet.</p>
+      <div class="hero__actions">
+        <a href="/kontakt" class="btn-white">Kostenlos anfragen</a>
+        <a href="/leistungen" class="btn-outline-white">Unsere Leistungen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero {
+  background: linear-gradient(135deg, var(--color-primary) 55%, var(--color-accent));
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0;
+  width: 45%; height: 100%;
+  background: rgba(37,99,235,0.12);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero__inner { position: relative; z-index: 1; }
+.hero__content { max-width: 580px; }
+.hero .label { color: var(--color-accent-light); }
+.hero h1 {
+  color: var(--color-white);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: var(--font-weight-extrabold);
+  margin: 0.75rem 0 1.25rem;
+  line-height: 1.15;
+}
+.hero__accent { color: var(--color-accent-light); }
+.hero p { color: rgba(255,255,255,0.78); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; max-width: 480px; }
+.hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+@media (max-width: 600px) { .hero { padding: 3rem 0; } }
+</style>
