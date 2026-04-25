@@ -1,1 +1,72 @@
-<footer>Footer placeholder</footer>
+---
+---
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <span class="footer__logo-icon"></span>
+      <span class="footer__logo-text">SATTLER ELEKTROTECHNIK</span>
+      <p>Ihr Elektrofachbetrieb im Rhein-Main-Gebiet seit 2003.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Leistungen</h4>
+      <ul>
+        <li><a href="/leistungen/elektroinstallation">Elektroinstallation</a></li>
+        <li><a href="/leistungen/smart-home-knx">Smart Home / KNX</a></li>
+        <li><a href="/leistungen/e-mobilitaet-wallbox">E-Mobilität / Wallbox</a></li>
+        <li><a href="/leistungen/service-wartung">Service & Wartung</a></li>
+        <li><a href="/leistungen/gewerbe-industrie">Gewerbe & Industrie</a></li>
+        <li><a href="/leistungen/baustrom">Baustrom</a></li>
+        <li><a href="/leistungen/beratung">Beratung</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Unternehmen</h4>
+      <ul>
+        <li><a href="/ueber-uns">Über uns</a></li>
+        <li><a href="/referenzen">Referenzen</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Kontakt</h4>
+      <address>
+        <p>Justus-von-Liebig-Straße 9<br />63110 Rodgau-Jügesheim</p>
+        <p><a href="tel:+496106644642">06106 644642</a></p>
+        <p><a href="mailto:info@sattler-elektrotechnik.de">info@sattler-elektrotechnik.de</a></p>
+        <p class="footer__notdienst">24h Notdienst: <a href="tel:+491772493864">0177 2493864</a></p>
+      </address>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© {new Date().getFullYear()} Sattler Elektrotechnik GmbH & Co. KG · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer { background: var(--color-primary); color: rgba(255,255,255,0.8); margin-top: auto; }
+.footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding: 3rem 1.5rem; }
+.footer__brand { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer__logo-icon { width: 28px; height: 28px; background: var(--color-accent); border-radius: var(--radius-sm); display: block; }
+.footer__logo-text { color: #fff; font-weight: var(--font-weight-bold); font-size: 0.813rem; letter-spacing: 0.06em; }
+.footer__brand p { font-size: 0.875rem; line-height: 1.6; }
+.footer__col h4 { color: #fff; font-size: 0.875rem; font-weight: var(--font-weight-bold); margin-bottom: 1rem; }
+.footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer__col a { color: rgba(255,255,255,0.75); font-size: 0.875rem; transition: color 0.2s; }
+.footer__col a:hover { color: #fff; text-decoration: none; }
+address { font-style: normal; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem; }
+.footer__notdienst { color: var(--color-accent-light); font-weight: var(--font-weight-semibold); }
+.footer__bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 1rem 0; }
+.footer__bottom p { font-size: 0.813rem; text-align: center; }
+.footer__bottom a { color: rgba(255,255,255,0.7); }
+@media (max-width: 768px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .footer__inner { grid-template-columns: 1fr; }
+}
+</style>
