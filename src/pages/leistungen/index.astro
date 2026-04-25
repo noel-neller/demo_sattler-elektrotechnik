@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceGrid from '../../components/ServiceGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+<BaseLayout
+  title="Leistungen — Elektrotechnik Rodgau"
+  description="Alle Leistungen von Sattler Elektrotechnik: Elektroinstallation, Smart Home/KNX, Wallbox, Service, Gewerbe, Baustrom und Beratung im Rhein-Main-Gebiet."
+>
+  <section style="background:var(--color-primary);padding:3rem 0;">
+    <div class="container">
+      <span class="label" style="color:var(--color-accent-light);">LEISTUNGEN</span>
+      <h1 style="color:#fff;font-size:2rem;margin-top:0.5rem;">Was wir für Sie tun</h1>
+    </div>
+  </section>
+  <ServiceGrid />
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import TrustBar from '../components/TrustBar.astro';
+import { services } from '../data/services';
+
+interface Props {
+  slug: string;
+  faqs?: { q: string; a: string }[];
+}
+const { slug, faqs = [] } = Astro.props;
+const service = services.find(s => s.slug === slug)!;
+
+const faqSchema = faqs.length ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+} : undefined;
+---
+<BaseLayout title={service.title} description={service.metaDescription} schema={faqSchema}>
+  <section class="leistung-hero">
+    <div class="container">
+      <span class="label">LEISTUNG</span>
+      <h1>{service.title}</h1>
+      <p>{service.shortDesc}</p>
+      <a href="/kontakt" class="btn-white">Jetzt anfragen</a>
+    </div>
+  </section>
+
+  <section class="leistung-content section">
+    <div class="container leistung-content__grid">
+      <div class="leistung-content__main">
+        <slot />
+        {faqs.length > 0 && (
+          <div class="leistung-faq">
+            <h2>Häufige Fragen</h2>
+            {faqs.map(f => (
+              <details class="leistung-faq__item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
+      <aside class="leistung-sidebar">
+        <div class="leistung-sidebar__box">
+          <h3>Anfrage stellen</h3>
+          <p>Kostenloses Erstgespräch — wir melden uns innerhalb von 24h.</p>
+          <a href="/kontakt" class="btn-primary" style="width:100%;text-align:center;display:block;">Kontaktformular</a>
+          <a href="tel:+496106644642" class="leistung-sidebar__phone">☎ 06106 644642</a>
+        </div>
+        <div class="leistung-sidebar__nav">
+          <h4>Alle Leistungen</h4>
+          <ul>
+            {services.map(s => (
+              <li><a href={`/leistungen/${s.slug}`} class={s.slug === slug ? 'active' : ''}>{s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <TrustBar />
+  <CTASection />
+</BaseLayout>
+
+<style>
+.leistung-hero {
+  background: linear-gradient(135deg, var(--color-primary) 60%, var(--color-accent));
+  padding: 3.5rem 0;
+}
+.leistung-hero .label { color: var(--color-accent-light); }
+.leistung-hero h1 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 0.5rem 0 1rem; }
+.leistung-hero p { color: rgba(255,255,255,0.8); max-width: 520px; margin-bottom: 1.5rem; line-height: 1.6; }
+.leistung-content__grid { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
+.leistung-content__main h2 { font-size: 1.375rem; margin: 1.5rem 0 0.75rem; }
+.leistung-content__main p { line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1rem; }
+.leistung-content__main ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+.leistung-content__main li { margin-bottom: 0.375rem; line-height: 1.6; color: var(--color-text-muted); }
+.leistung-faq { margin-top: 2.5rem; border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
+.leistung-faq h2 { margin-bottom: 1rem; }
+.leistung-faq__item { border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 0.5rem; padding: 0.875rem 1rem; }
+.leistung-faq__item summary { font-weight: var(--font-weight-semibold); cursor: pointer; color: var(--color-primary); }
+.leistung-faq__item p { margin-top: 0.625rem; color: var(--color-text-muted); font-size: 0.938rem; line-height: 1.6; }
+.leistung-sidebar { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 1.5rem; }
+.leistung-sidebar__box { background: var(--color-bg-card); border-radius: var(--radius-md); padding: 1.5rem; border: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 0.875rem; }
+.leistung-sidebar__box h3 { font-size: 1rem; }
+.leistung-sidebar__box p { font-size: 0.875rem; color: var(--color-text-muted); }
+.leistung-sidebar__phone { font-size: 0.875rem; font-weight: var(--font-weight-semibold); color: var(--color-primary); text-align: center; display: block; }
+.leistung-sidebar__nav { background: #fff; border-radius: var(--radius-md); padding: 1.25rem; border: 1px solid var(--color-border); }
+.leistung-sidebar__nav h4 { font-size: 0.875rem; margin-bottom: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.leistung-sidebar__nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+.leistung-sidebar__nav a { font-size: 0.875rem; color: var(--color-text); display: block; padding: 0.25rem 0; }
+.leistung-sidebar__nav a:hover, .leistung-sidebar__nav a.active { color: var(--color-accent); font-weight: var(--font-weight-semibold); text-decoration: none; }
+@media (max-width: 900px) { .leistung-content__grid { grid-template-columns: 1fr; } .leistung-sidebar { position: static; } }
+</style>
